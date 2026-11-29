@@ -153,7 +153,7 @@ const unlockMobileVideo = () => {
           playsInline
           preload="auto"
           onLoadedMetadata={handleLoadedMetadata}
-          className="h-full w-full object-cover"
+          className="pointer-events-none h-full w-full object-cover"
         />
 
         {/* Readability Vignette — fades out completely by 75vh */}
