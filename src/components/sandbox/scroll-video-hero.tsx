@@ -111,14 +111,35 @@ export function ScrollVideoHero({
     if (!video) return;
     setDuration(video.duration);
     setIsReady(true);
-    // Prime first frame on iOS/Safari
-    video.currentTime = 0.01;
-  };
 
+    // Force mobile Safari/Chrome to decode and paint the initial frame
+    video
+      .play()
+      .then(() => {
+        video.pause();
+        video.currentTime = 0.01;
+      })
+      .catch(() => {
+        // Fallback if Low Power Mode blocks programmatic play()
+        video.currentTime = 0.01;
+      });
+  };
+const unlockMobileVideo = () => {
+    const video = videoRef.current;
+    if (!video || video.readyState >= 2) return;
+    video.load();
+    video
+      .play()
+      .then(() => {
+        video.pause();
+      })
+      .catch(() => {});
+  };
   return (
     <section
       ref={containerRef}
       style={{ height: scrollHeight }}
+      onTouchStart={unlockMobileVideo}
       className="relative w-full rounded-2xl border border-zinc-800 bg-zinc-950"
     >
       {/* Sticky 100vh Viewport Stage */}
@@ -127,6 +148,7 @@ export function ScrollVideoHero({
         <video
           ref={videoRef}
           src={videoSrc}
+          autoPlay
           muted
           playsInline
           preload="auto"
