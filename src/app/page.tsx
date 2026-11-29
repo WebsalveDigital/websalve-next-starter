@@ -17,6 +17,7 @@ import { ShimmerButton } from "@/components/ui/shimmer-button";
 // Aceternity UI
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
+import { ScrollVideoHero } from "@/components/sandbox/scroll-video-hero";
 
 export default function WebsalveSandboxPage() {
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
@@ -243,8 +244,14 @@ export default function WebsalveSandboxPage() {
               </div>
             </TabsContent>
           </Tabs>
-        </div>
-      </main>
+          {/* 60fps Scroll-Scrubbed Video Section */}
+      <div className="mt-16">
+ <div className="mt-16">
+  <ScrollVideoHero videoSrc="/videos/hero-scrub.mp4" scrollHeight="600vh" />
+</div>
+      </div>
     </div>
+  </main>
+</div>
   );
 }
