@@ -146,14 +146,15 @@ const unlockMobileVideo = () => {
       <div className="sticky top-0 h-[82vh] w-full overflow-hidden rounded-2xl bg-black">
         {/* Scrubbed Video Layer — 100% crisp full brightness */}
         <video
-            ref={videoRef}
-            src={videoSrc}
-            muted
-            playsInline
-            preload="auto"
-            onLoadedMetadata={handleLoadedMetadata}
-            className="pointer-events-none h-full w-full object-cover"
-          />
+          ref={videoRef}
+          src={videoSrc}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          onLoadedMetadata={handleLoadedMetadata}
+          className="h-full w-full object-cover"
+        />
 
         {/* Readability Vignette — fades out completely by 75vh */}
         <motion.div
